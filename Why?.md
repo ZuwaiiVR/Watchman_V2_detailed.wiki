@@ -1,11 +1,12 @@
 # Why?
 ***
+First of all, the information you read here is made out from my point of view, what I have experienced and what I could do about it. Also some friends also helped me to look at certain points.
 
-Lately I have been deeping more deeper into hardware, and wanted a bit more challenge. This after a small USB-C project on a STM32 uC, flashing through SWD, but it seems you can debug through there too. 
+Lately I have been watching more deeper into hardware, and wanted a bit more challenge. This after a small USB-C project on a STM32 uC, flashing through SWD, but it seems you can debug through there too. 
 Gues what, the NRF52 has also a SWD debug port to flash it's firmware and debug.
 For this you need a JLINK by Segger, however I don't own this hardware, the STLink v2 can flash STM32 products only. so how?
 With Raspberry Pi and OpenOCD, you were able to flash it's firmware and debug memory addresses and update UICR using the GPIO on the RPI, this also works for many devices such as STM32 etc..
-This kinda really wants me to do some deep dive into the firmware, and upload modified or custom code onto them. 
+This kinda really wants me to do some deep dive into the firmware, and create modified or custom code onto them. 
 
 It's now 2024, in 2022 I tried to do modification but I had no idea where to start and if it would work, so I pickup this project again and start digging around again.
 
@@ -38,6 +39,6 @@ Next one is Wifi congestion, if you're living in a place with alot of wifi aroun
 
 ![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/1bf35381-097a-4b32-bfd8-65566851fbee)
 
-In this case, it's either asking your neighbor to reduce maybe the Transmit powers of their devices or move to another place, the dodgy work around would be building a farao cage, aluminium foil all around you lol.
+In this case, it's either asking your neighbor to reduce maybe the Transmit powers of their devices or move to another place, the dodgy work around would be building a pharaoh cage, aluminum foil all around you lol.
 Speaking about transmit power, reducing 2.4ghz transmit power to its lowest level is recommended, also increase the Beacon Interval, the beacon package is normally used to transmit your SSID in the air and your phone will pick it up etc..
 
