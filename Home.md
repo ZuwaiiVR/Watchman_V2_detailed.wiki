@@ -5,18 +5,23 @@ I will be focusing/reversing the NRF52840 based Tundra Firmware and it's problem
 
 -------------------------
 Content
-1. Why?
-2. Flying trackers
-3. General Common fixes
+*  Why?
+*  Flying trackers
+*  General Common fixes
 
 > Advanced stuff
-4. 2.4Ghz band
-5. Serial Number meaning 
-6. Reversing engineering the firmware
-7. Data Packages, Radio config, Memory registers
-8. Frequencies
-9. Transmit Power
-10. Microphone
+*  Specifications
+*  Serial Number meaning 
+*  Reversing the firmware
+*  Data Packages, Radio config, Memory registers
+*  Frequencies
+*  Transmit Power
+*  Microphone
  
 > Funstuff
-11. Arduino and NRF52 dongle
+11. Arduino and NRF52 dongle sniffer
+
+
+
+***
+This wiki is underconstruction updates will updates.
