@@ -54,7 +54,7 @@ from
 
 >UVar3 : 0000000000001CCF
 
-Next the [1] defines wether the dongle is configured as First or Last position in the (Super Dongle) configuration by physical pins shorting to ground, this also change some Synchronization pin which I will talk about later.
+Next the [1] defines whether the dongle is configured as First or Last position in the (Super Dongle) configuration by physical pins shorting to ground, this also change some Synchronization pin which I will talk about later.
 
 The [YX] I haven't look for it yet however this part changes if you configure the dongle as a Valve Radio or Valve Radio + MIC
 These are the labels you probably seen if you own a Valve Index Headset, the serial number ends with [LYM] and second [RYB].
@@ -82,4 +82,25 @@ besides Tundra's implantation, I never seen the LYX or DYX labels before.
 # Data Packages, Radio config, Memory registers
 # Frequencies
 # Transmit Power
+***
+When monitoring the TX Power register on the dongle, I get various results, it's either set to 0xFC (-4dbm) or as high but not max (+4dbm, not +8dbm).
+It's controlled in a matter probably when it needs to increase when sending data I assume, or how close the tracker is away from you but so far I havent focusing reversing this yet.
+When doing the same thing on the Tracker, the Tracker is fixed at +4dbm, so no change in there.
+
 # Microphone
+***
+
+Yes this dongle supports also a Microphone, I haven't tested it physically. On Valve Index the Microphone becomes active when you start SteamVR.
+If you have a dongle which expose many pins, you might even try to connect one. This is the configuration of the I2S port, and configure pins should not be connected and Valve Radio + Microphone should be preset in windows (with label xxxxxxxxxx-LYM).
+
+>Pins
+MCK = none
+SCK = Pin 0.08
+LRCK= Pin 1.08  
+SDIN =Pin 0.01
+SDOUT = none
+>i2s configuration
+0x504 MODE = 0x01 SLAVE
+0x524 Format =0x00 Original I2S format.
+0x528 0x01 Channels 1 (Left)
+0x51c = 16Bit
