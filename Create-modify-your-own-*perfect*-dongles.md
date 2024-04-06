@@ -15,11 +15,6 @@ In this section I will be using the HolyIOT NRF52840 module, and the official No
 
 The HolyIOT module comes with no firmware, it's mainly empty, no bootloader so you need to flash the firmware through SWD, the PCA100059 has a bootloader but you might wanna get another bootloader on it that accepts UF2, or once you're on it, you could just flash the firmware directly on it instead having a bootloader.
 
-
-# Modify current dongle
-***
-Insert Tundra SW4 here, soon
-
 # OpenOCD & Raspberry Pi / Connecting up.
 ***
 I use OpenOCD with a Raspberry Pi 4, and the Bitbanged JTAG SWD driver, to update and to debug.
@@ -97,3 +92,13 @@ To view all available commands. Either for testing:
 ![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/92ae5f8d-0e9b-476c-b95e-9e95426822b0)
 
 Right now you can continue reading the other articles!
+
+
+# Flashing
+***
+
+# Modify current dongle
+***
+Insert Tundra SW4 here, soon
+
+#
