@@ -3,16 +3,17 @@
 > NRF52840 on Tundra Firmware
 * Data Transfer 1mbit
 * Radio Bandwidth 1Mhz
+* Using Nordic Proprietary Radio Protocol. 
 * Channels 0-80 (2400-2480mhz)
 * Transmit Power +4dbm ~ -4dbm (varies on activity)
 * USB Current draw 5v 0.012A +/- (active) (PCA10059 dongle)
-* USB Fullspeed
+* USB Full Speed
 * USB HID 64bytes / 500 pps
 * USB PID VID  28de 2102
 
 # Serial Number meaning
 The numbers you see often for example 86CB101CCF-1YX are based on Device Address from the FICR register 0x10000000 0x0A4/0x0A8 (Factory information configuration)
-These numbers are unique per chip and burned inside the chip and cannot be changed. However these numbers are not exactly the same numbers.
+These numbers are unique per chip and burned inside the chip and cannot be changed. However these numbers are not exactly the same numbers (FICR vs steamvr).
 Afaik, these were replicated to match the older Watchman dongles with NRF24 inside.
 We break out the serial numbers into parts how it is generated..
 
