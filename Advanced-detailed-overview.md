@@ -10,6 +10,7 @@
 * USB Full Speed
 * USB HID 64bytes / 500 pps
 * USB PID VID  28de 2102
+* Datasheet https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.8.pdf
 
 # Serial Number meaning
 The numbers you see often for example 86CB101CCF-1YX are based on Device Address from the FICR register 0x10000000 0x0A4/0x0A8 (Factory information configuration)
@@ -103,7 +104,7 @@ besides Tundra's implantation, I never seen the LYX or DYX labels before.
 |  3a  |  Sweeps through 2-80ch, or 2402Mhz - 2480Mhz |
 |   4  | once dongle receives, it replies back, and both are paired, changes address to dongle's |
 
-Registers on tracker/dongle
+Registers configuration on tracker/dongle
 
 | Register | Pairing mode Dongle |
 | -------- | ----------------- |
