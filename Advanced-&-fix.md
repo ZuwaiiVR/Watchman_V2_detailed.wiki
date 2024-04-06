@@ -125,7 +125,16 @@ Registers on tracker/dongle
 | prefix   | c040006a 0000a020 | 
 | txrxaddr | 00000000 00000003 | 
 
-# Data Packages, Radio config, Memory registers
+# Memory registers
+***
+| Device | Function | Address |
+| ------ | ------------ | ------- |
+| Tracker | Channel/Frequency Array | 0x20000095 |
+| Tracker | Partial Serial Number for RADIO | 0x20000091 |
+| Dongle | Channel/Frequency Array | 0x2001b042 |
+| Dongle | Partial Serial Number for RADIO | 0x2001b03E |
+
+
 
 # Frequencies
 ***
@@ -197,17 +206,22 @@ On HTC Vive Dongles 4dbm is max.
 # Microphone
 ***
 
-Yes this dongle supports also a Microphone, I haven't tested it physically. On Valve Index the Microphone becomes active when you start SteamVR.
+Yes this dongle supports also a Microphone. The dongle needs to be configured as LYM.
+
+I haven't tested it physically. On Valve Index the Microphone becomes active when you start SteamVR.
 If you have a dongle which expose many pins, you might even try to connect one. This is the configuration of the I2S port, and configure pins should not be connected and Valve Radio + Microphone should be preset in windows (with label xxxxxxxxxx-LYM).
 
->Pins
-MCK = none
-SCK = Pin 0.08
-LRCK= Pin 1.08  
-SDIN =Pin 0.01
-SDOUT = none
->i2s configuration
-0x504 MODE = 0x01 SLAVE
-0x524 Format =0x00 Original I2S format.
-0x528 0x01 Channels 1 (Left)
-0x51c = 16Bit
+| Description | Pins on NRF52840 |
+| ----------- | ----------------- | 
+| MCK | none |
+| SCK | Pin 0.08 |
+| LRCK | Pin 1.08 | 
+| SDIN | Pin 0.01 |
+| SDOUT |  none |
+
+| i2s Register | Description |
+| ----------- | ----------------- | 
+| 0x504 | MODE 0x01 SLAVE |
+| 0x524 | Format  0x00 Original I2S format. |
+| 0x528 | 0x01 Channels 1 (Left) |
+| 0x51c | 16Bit |
