@@ -97,6 +97,35 @@ Right now you can continue reading the other articles!
 # Flashing
 ***
 
+#Multiple dongles (Or so called Super Dongle)
+***
+In Tundra's firmware, the max dongles they support is 7 pieces all together whether this is a limit of the used USB Controller, or defined received/transmitted frequency channels during generation by SN Number. I havent reversed this part of the firmware yet but by guessing, it may also offset transmit/receive timings, as the firmware outputs also a Clock Signal to a GPIO which can be read out by a oscilloscope.
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/1676a896-6e17-4eb3-80e8-fa2dd9c0cfbd)
+
+Apparently not every chip is equal, the NRF52840 clock's drift very slowly, this means that sending and receiving will drift and can cause transmit at the same time a packet loss, as the NRF Radio is not *perfect* with multiple receivers. this is by connecting all clock signals from dongles to a Osciliscope, the short pulse from 666hz will slowly drift. In code this clock pulse generate by HW TIMER. I assume this was used for debugging in Valve's lab, as this clock pin isn't connected anywhere. There is also a Data OUT pin, which looks like if connection is OK, the OUTPUT signal will be mostlikely HIGH. It can be a small indicator when connecting a LED to it. Since it's a Data OUT pin, a LED can be hooked up. It can be used as a simple status pin..
+
+| ---- | --------|
+| state | LED |
+| ---- | ------- |
+| Power up | 2/4 brightness |
+| Paired with tracker | 3/4 Brightness |
+| Connection interruption | unstable blinking |
+| Tracker powered off | LED OFF |
+ 
+
+So far when I read the reversed code, it reacts on how many packet's has been received, it may also do different things at the same time..
+As for example, exposing fully to a basestation will brighten up the LED more then when the don't expose. Ofcourse, the more basestation you have, the more Data goes through..
+
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/b2c095f4-73c2-4c55-aff0-3ce83edf97e4)
+
+
+The way that Tundra solved this issue is by adding a Sync pin to the dongles, so all the dongle's will be in sync with each other. I Assume this was already implanted in Valve's firmware inside the Index HMD, as LYM and RYB does in fact the same with the GPIO. As the SW series can go up to 7 Devices, some of the ID's will sync 180'degrees later.
+
+
+
+
 # Modify current dongle
 ***
 Insert Tundra SW4 here, soon
