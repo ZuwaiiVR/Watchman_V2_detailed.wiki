@@ -215,7 +215,25 @@ Lighthouse IMU HID opened
 lh>
 ```
 
+# Antenna's?
+***
+Stock antenna's are mainly PCB Traces or a ceramic SMD antenna's. What I have experience, Radio transmitting can be easy as sending it to 1 channel and it will be there, with some filtering components at the and you likely will avoid harmonics, transmitting away from 2.4ghz. Fine the strongest signal can be picked up with a SDR.
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/867bf762-d616-4997-a608-c0c3c942b5fc)
 
+However, the dongles does transmit some Data, especially when you use haptics or updating device configurations etc.. and there is a ping to the trackers/controllers as well.
+by upgrading the antenna's, surely it will increase the signal receiving strength but also transmitting...
+the downside is, it will receive more WiFi and other garbage in the air, might corrupts the package faster and if in a tundra dongle design it can even overpower the dongles next to it aswell.
+
+Here's the same picture, but receiver strength increased.
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/1489892d-0ec2-4142-9537-e9c53768ed90)
+
+Much more garbage in the air then wanted! You can compare this with friends in your room, talking normally, but suddenly you decided to talk louder and nobody cant understand you proper.
+The Radio's on the NRF52 are not great too, like a normal broadcast radio station, you tune your radio for its best signal at for example 106.5Mhz FM, but you hear also the same Radio station at 106.4 or 106.6 just with added noise. This however is the same on the receiving side on NRF52 in my experience.
+
+ I have scripted a very easy code to transmit on a fixed channel with the NRF52 and a receiver. Transmitting data packages and receiving them back with another module. Weird enough setting them up on channel 5 (2405mhz) I still receive packages on channel 3 4 6 7, though I need to very close to the transmitter. Just imagine your own dongle receives your neigber's dongle information, because he's too loud.
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/a2af1f34-372c-4eea-921e-f84b66a3ba47)
+This image shows my wireless Mouse. Also based on the NRF52840! but on 2Mhz of bandwidth, or.. 2mbit.
 
 # Modify current dongle
 ***
