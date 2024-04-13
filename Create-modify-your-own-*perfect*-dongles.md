@@ -97,7 +97,7 @@ Right now you can continue reading the other articles!
 # Flashing
 ***
 
-#Multiple dongles (Or so called Super Dongle)
+# Multiple dongles (Or so called Super Dongle)
 ***
 In Tundra's firmware, the max dongles they support is 7 pieces all together whether this is a limit of the used USB Controller, or defined received/transmitted frequency channels during generation by SN Number. I havent reversed this part of the firmware yet but by guessing, it may also offset transmit/receive timings, as the firmware outputs also a Clock Signal to a GPIO which can be read out by a oscilloscope.
 
