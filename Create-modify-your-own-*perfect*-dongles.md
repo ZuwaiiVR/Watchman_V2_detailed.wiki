@@ -93,9 +93,9 @@ To view all available commands. Either for testing:
 
 Right now you can continue reading the other articles!
 
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/7dc4b1ce-f860-4314-91fa-4c0a34f6a4c6)
 
-# Flashing
-***
+
 
 # Multiple dongles (Or so called Super Dongle)
 ***
@@ -123,6 +123,97 @@ As for example, exposing fully to a basestation will brighten up the LED more th
 
 The way that Tundra solved this issue is by adding a Sync pin to the dongles, so all the dongle's will be in sync with each other. I Assume this was already implanted in Valve's firmware inside the Index HMD, as LYM and RYB does in fact the same with the GPIO. As the SW series can go up to 7 Devices, some of the ID's will sync 180'degrees later.
 
+# Connecting 7 dongles ( Pins & Ports )
+
+I modified two firmwares, one specific for the PCA10059 boards, as my drawings arent that pro, the ones that marked green are for the PCA10059 boards.
+
+ 
+| filename | description |
+| ------ | ------- |
+| nrf52_zwd_sn.bin | Firmware that can modify Serial number (need to make unique bin files to each fw!) |
+| nrf52_zwd_sn_PCA.bin | Firmware that can modify Serial number, pins remapped to PCA10059 dev boards |
+| nrf52_zwd_PCA.bin | Only pins remapped, no manual SN creation. |
+| nrf52_zwd.bin | none of them. |
+| Set of Bin files | I pre-patched the bin's for easy flashing |
+| UF2 files | Providing these later, these are for easy flashing without SWD interface |
+
+
+The DEVICEID can be manually set at offset 0x0004F0A4 to 0x0004F00B, this is not the final SN, mainly the raw ID from the chip.
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/7d76ca76-37e7-48a8-bfdd-681ae164b3f4)
+
+Next Connecting:
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/75514190-fa9c-4efc-9ed0-91070908c262)
+
+As I mentioned above, ClockOut pin P0.27 can be connected to debug if all clocks are synced from each dongle, either leave this unconnected when not in use. The screenshot is quite old since 2022 as I started to reverse.
+During pin selection you can choose either using Tundra 7 mode, or stock default Valve Index mode.  Simply ground them to select, the pins will be used during at boot up. 
+
+You must use at least one dongle that OUTPUT a sync signal on P1.05(P1.04), so GROUND P0.02(P0.13) and leave other pins open.
+The other dongles should incrementally selected, like 2......7. 
+(Bonus: if you short P1.05 on Tundra dongle to ground, device will go into DFU mode, all dongles)
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/a899c7ca-a05f-4bdf-8e4a-45f06fda6f4c)
+
+This drawing only shows how to connect them with their Sync pin, it doesn't include any other parts that is needed for the HOLYIOT modules.
+For USB hub, FE1-1s are pretty decent. Since NRF52840 doesn't take much power, a single AM1117_3v3 LDO is enough.
+
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/2e756af2-468a-4b6c-9c25-e4ec604b819d)
+![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/4f5af749-e865-48e0-818c-ce6dfd9ebeba)
+
+My current setup, it's dirty and may not RF approved, however it was a rapid prototype experiment back in 2022. You notice 10 dongles, it works better with custom DeviceID setup to arrange frequencies and not to frequency overlap them as much as possible. but crossovers between channels still exists.
+
+
+# Flashing
+***
+This section is when you have OpenOCD fully working.
+Before flashing on a existing dongle, make a backup!
+
+``` 
+ reset halt
+ flash read_bank 0 flash.bin 0
+ flash read_bank 1 uicr.bin 0
+```
+For Index or Tundra dongle, the UICR contains a key that has been build for signing the firmware and uploading it with nrftool legally, with this your dongle with stock firmware will go into DFU mode. Offset is from 0x014 to 0x018, uint32_t value. 
+
+However, with this key set, the firmware won't boot. But setting it to 0xffffffff,0xffffffff. You will lose the ability to update legally in DFU mode(though there was never a update firmware available), but since you already programming through SWD, it's not needed.
+You can simply flash this file back onto the NRF52 if you want to revert this. Setting to 0xffffffff,0xffffffff, is basicly Debug mode, the firmware is not looking if the firmware is legit or not. 
+
+Source: https://infocenter.nordicsemi.com/index.jsp?topic=%2Fug_nrf52840_dk%2FUG%2Fdk%2Fintro.html
+
+Ok Flashing..
+
+
+```
+reset halt
+nrf5 mass_erase
+flash write_bank 0 nrf52_zwd_sn.bin 0
+reset
+```
+Since it's a bitbanging library, sometimes the flashing fails, just issue the flashing command again to retry.
+
+Once's done, you can hookup the dongle to your PC to test if Lighthouseconsole.exe detects it.
+(besure to setup the ID pins)
+```
+Version:  lighthouse_console.exe (buildbot_vortex-windows_steamvr_rel_win64@vortex-windows)  08778553
+Attached lighthouse receiver devices: 10
+        000300063C-4YX
+        000600063C-2YX
+        000100063C-2YX
+        000400063C-5YX
+        000200063C-3YX
+        000900063C-3YX
+        000A00063C-6YX
+        000700063C-7YX
+        000500063C-5YX
+        000000063C-1YX
+lighthouse_console: Connected to receiver 000000063C-1YX
+Attempting HID Open IMU: 000000063C-1YX
+Lighthouse IMU HID opened
+000000063C-1YX: Unable to request config start from device
+000000063C-1YX: Triggered keepalive (succeeded)
+
+lh>
+```
 
 
 
