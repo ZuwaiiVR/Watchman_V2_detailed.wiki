@@ -235,6 +235,9 @@ The Radio's on the NRF52 are not great too, like a normal broadcast radio statio
 ![image](https://github.com/ZuwaiiVR/Watchman_V2_detailed/assets/9972076/a2af1f34-372c-4eea-921e-f84b66a3ba47)
 This image shows my wireless Mouse. Also based on the NRF52840! but on 2Mhz of bandwidth, or.. 2mbit.
 
+For now, if you like to spread your dongle's appart from each other, a Antenna might work fine, but to squeeze is down to 1 single box might cause trouble later on. the Stock antenna should be fine.
+if it were possible to use a Antenna Switcher and proper timings and frequency, it could redirect all to one antenna, but the NRF and it's tracker protocol is likely too slow to handle this. since we need the bandwidth, but also need low latency. the firmware limits to 1mbps so its small and we use already all of it.. w
+
 # Modify current dongle
 ***
 Insert Tundra SW4 here, soon
